@@ -13,7 +13,7 @@ import { X, CheckCircle2, Phone, Calendar, ArrowUp, MessageCircle, Mail } from '
 
 export default function App() {
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
-  const [selectedServiceTitle, setSelectedServiceTitle] = useState(null);
+  const [consultationDetails, setConsultationDetails] = useState(null);
 
   // Global Toast
   const [toastMessage, setToastMessage] = useState(null);
@@ -24,7 +24,7 @@ export default function App() {
   };
 
   const handleOpenConsultation = (service = null) => {
-    setSelectedServiceTitle(service?.serviceTitle || null);
+    setConsultationDetails(service || null);
     setIsConsultationModalOpen(true);
   };
 
@@ -80,7 +80,8 @@ export default function App() {
 
         {/* 8. Lead Generation & Direct Contact Section */}
         <SiteVisitBooking
-          preselectedService={selectedServiceTitle}
+          preselectedService={consultationDetails?.serviceTitle || consultationDetails?.category}
+          prefilledMessage={consultationDetails?.budget ? `Target budget: ${consultationDetails.budget}` : ''}
           onSubmitSuccess={(data) => showToast(`Inquiry received for ${data.fullName}! Confirmation ID: ${data.bookingId}`)}
         />
       </main>
@@ -100,7 +101,8 @@ export default function App() {
             </button>
             <div className="p-2">
               <SiteVisitBooking
-                preselectedService={selectedServiceTitle}
+                preselectedService={consultationDetails?.serviceTitle || consultationDetails?.category}
+                prefilledMessage={consultationDetails?.budget ? `Target budget: ${consultationDetails.budget}` : ''}
                 onSubmitSuccess={(data) => {
                   showToast(`Inquiry received for ${data.fullName}! Confirmation ID: ${data.bookingId}`);
                   setIsConsultationModalOpen(false);

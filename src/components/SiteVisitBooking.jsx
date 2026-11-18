@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Calendar, Clock, MapPin, Phone, User, Mail, Car, CheckCircle2, Shield, ArrowRight, Sparkles, MessageCircle } from 'lucide-react';
 
-export default function SiteVisitBooking({ preselectedService, onSubmitSuccess }) {
+export default function SiteVisitBooking({ preselectedService, prefilledMessage = '', onSubmitSuccess }) {
   const [inquiryType, setInquiryType] = useState(preselectedService || 'New 2 BHK Builder Flat');
   const [needCabPickup, setNeedCabPickup] = useState(true);
   
@@ -13,11 +13,36 @@ export default function SiteVisitBooking({ preselectedService, onSubmitSuccess }
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [bookingId, setBookingId] = useState('');
 
+  useEffect(() => {
+    if (preselectedService) {
+      const matchingInquiry = [
+        ['1 BHK', 'New 1 BHK Builder Flat'],
+        ['2 BHK', 'New 2 BHK Builder Flat'],
+        ['3 BHK', 'New 3 BHK Luxury Flat'],
+        ['Commercial', 'New Commercial Shop'],
+      ].find(([keyword]) => preselectedService.includes(keyword));
+      setInquiryType(matchingInquiry?.[1] || 'General Builder Project Advisory');
+      setMessage([prefilledMessage, `Requested service: ${preselectedService}`].filter(Boolean).join('\n'));
+    } else if (prefilledMessage) {
+      setMessage(prefilledMessage);
+    }
+  }, [preselectedService, prefilledMessage]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
     const generatedId = 'RSH-' + Math.floor(100000 + Math.random() * 900000);
     setBookingId(generatedId);
     setIsSubmitted(true);
+    const inquiry = [
+      `Hello RS Housing Reality, I am ${fullName}.`,
+      `Inquiry: ${inquiryType}.`,
+      `Phone: ${phone}.`,
+      email && `Email: ${email}.`,
+      message && `Details: ${message}.`,
+      `Free pickup requested: ${needCabPickup ? 'Yes' : 'No'}.`,
+      `Reference: ${generatedId}.`,
+    ].filter(Boolean).join('\n');
+    window.open(`https://wa.me/917420894346?text=${encodeURIComponent(inquiry)}`, '_blank', 'noopener,noreferrer');
     if (onSubmitSuccess) {
       onSubmitSuccess({
         bookingId: generatedId,
@@ -226,8 +251,8 @@ export default function SiteVisitBooking({ preselectedService, onSubmitSuccess }
                       INQUIRY CONFIRMED: #{bookingId}
                     </span>
                     <h3 className="text-2xl font-extrabold font-serif text-slate-950">Inquiry Received Successfully!</h3>
-                    <p className="text-slate-900 text-sm max-w-md mx-auto font-semibold">
-                      Thank you, <strong className="text-slate-950">{fullName}</strong>. Rahul Kashid or Sachin Shinde will contact you at <strong className="text-slate-950">{phone}</strong> with builder project details in Charholi (Bk).
+                  <p className="text-slate-900 text-sm max-w-md mx-auto font-semibold">
+                      Thank you, <strong className="text-slate-950">{fullName}</strong>. Your inquiry has been prepared in WhatsApp for the RS Housing Reality team. Send the WhatsApp message to complete your request.
                     </p>
                   </div>
 
