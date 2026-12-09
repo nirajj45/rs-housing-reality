@@ -1,111 +1,121 @@
 import React from 'react';
-import { X, LayoutGrid, Maximize2, Check, Download, Calendar } from 'lucide-react';
+import { X, Calendar, ExternalLink, Info, ShieldCheck } from 'lucide-react';
 
-export default function FloorPlanModal({ property, onClose, onBookVisit }) {
-  if (!property) return null;
+export default function FloorPlanModal({ property, plan, onClose, onBookVisit }) {
+  if (!property || !plan) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-md animate-fadeIn">
-      <div className="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[90vh]">
-        
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
+      <div className="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="bg-navy-950 text-white p-6 flex justify-between items-center border-b border-gold-500/30">
-          <div className="space-y-1">
-            <span className="text-[10px] font-mono font-bold text-gold-400 uppercase tracking-widest">
-              ARCHITECTURAL BLUEPRINT & SPECS
+        <div className="bg-momento-espresso text-white p-5 sm:p-6 flex justify-between items-center border-b border-momento-copper/30 text-left">
+          <div className="space-y-1 pr-4">
+            <span className="text-[10px] font-mono font-bold text-momento-peach uppercase tracking-widest">
+              {property.name} — Brochure Plan
             </span>
-            <h3 className="text-xl sm:text-2xl font-bold font-serif">{property.title}</h3>
-            <p className="text-xs text-slate-300">{property.location}</p>
+            <h3 className="text-lg sm:text-2xl font-bold font-serif">{plan.title}</h3>
+            <p className="text-xs text-momento-champagne/80">{plan.configuration} • {plan.totalCarpetSqFt}</p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full bg-navy-900 text-slate-300 hover:text-white hover:bg-navy-800 transition-colors"
+            className="p-2 rounded-full bg-white/10 text-slate-200 hover:text-white hover:bg-white/20 transition-colors flex-shrink-0"
+            aria-label="Close floor plan modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Content */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1">
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-            
-            {/* Visual Floor plan Schematic Simulation */}
-            <div className="bg-navy-900 rounded-2xl p-6 border border-navy-700 text-white relative min-h-[260px] flex flex-col justify-between">
-              <div className="flex justify-between items-center border-b border-navy-800 pb-3">
-                <span className="text-xs font-bold text-gold-400 uppercase">{property.floorPlan?.type || '2D Structural Layout'}</span>
-                <span className="text-[10px] bg-gold-500/20 text-gold-300 px-2 py-0.5 rounded font-mono">MIVAN MONOLITHIC</span>
-              </div>
-
-              {/* Grid SVG floorplan visual representation */}
-              <div className="my-4 border border-dashed border-gold-500/40 rounded-xl p-4 bg-navy-950/60 grid grid-cols-2 gap-3 text-center">
-                <div className="p-3 bg-navy-900/80 rounded border border-navy-700">
-                  <span className="text-[10px] text-slate-400 uppercase block">Grand Living</span>
-                  <span className="text-xs font-bold text-white">24'6" x 14'0"</span>
-                </div>
-                <div className="p-3 bg-navy-900/80 rounded border border-navy-700">
-                  <span className="text-[10px] text-slate-400 uppercase block">Master Suite</span>
-                  <span className="text-xs font-bold text-gold-400">16'0" x 13'6"</span>
-                </div>
-                <div className="p-3 bg-navy-900/80 rounded border border-navy-700">
-                  <span className="text-[10px] text-slate-400 uppercase block">Guest Bedroom</span>
-                  <span className="text-xs font-bold text-white">13'0" x 11'6"</span>
-                </div>
-                <div className="p-3 bg-navy-900/80 rounded border border-navy-700">
-                  <span className="text-[10px] text-slate-400 uppercase block">Sky Balcony</span>
-                  <span className="text-xs font-bold text-emerald-400">18'0" x 6'6"</span>
-                </div>
-              </div>
-
-              <div className="flex justify-between text-[11px] text-slate-400 pt-2 border-t border-navy-800">
-                <span>Carpet Area: {property.carpetArea}</span>
-                <span>Ceiling Height: 11 Ft Clear</span>
+        {/* Body */}
+        <div className="p-5 sm:p-8 overflow-y-auto space-y-6 flex-1 text-left">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Actual Brochure Plan Image */}
+            <div className="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-3">
+              <img
+                src={plan.image}
+                alt={`${property.name} ${plan.title}`}
+                className="w-full h-auto rounded-xl object-contain"
+              />
+              <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500 px-1">
+                <span>Extracted from official brochure</span>
+                <a
+                  href={plan.image}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-amber-700 font-bold inline-flex items-center gap-1 hover:underline"
+                >
+                  Open full image <ExternalLink className="w-3 h-3" />
+                </a>
               </div>
             </div>
 
-            {/* Room Dimensions Table */}
-            <div className="space-y-4">
-              <h4 className="text-sm font-bold font-serif text-navy-900 uppercase tracking-wider">
-                Room Dimensions Breakdown
-              </h4>
-              <div className="space-y-2">
-                {property.floorPlan?.specs?.map((spec, idx) => (
-                  <div key={idx} className="flex justify-between items-center p-2.5 bg-cream-50 rounded-lg border border-cream-200 text-xs">
-                    <span className="font-semibold text-navy-900">{spec.label}</span>
-                    <span className="font-mono font-bold text-gold-600 bg-white px-2 py-0.5 rounded border border-slate-200">{spec.area}</span>
+            {/* Area & Dimensions */}
+            <div className="lg:col-span-5 space-y-4">
+              <div className="p-4 rounded-2xl bg-momento-sand/50 border border-momento-copper/30 space-y-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-momento-copper block">
+                  Area Summary (From Brochure)
+                </span>
+                <p className="text-sm font-extrabold text-slate-950">{plan.totalCarpetSqFt}</p>
+                <p className="text-xs text-slate-700">{plan.carpetBreakdown}</p>
+              </div>
+
+              {plan.specs && plan.specs.length > 0 ? (
+                <div className="space-y-2">
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+                    Dimensions Printed on Plan
+                  </h4>
+                  <div className="space-y-2">
+                    {plan.specs.map((spec, idx) => (
+                      <div
+                        key={idx}
+                        className="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs"
+                      >
+                        <span className="font-semibold text-slate-900">{spec.label}</span>
+                        <span className="font-mono font-bold text-amber-800 bg-white px-2.5 py-0.5 rounded border border-slate-200">
+                          {spec.area}
+                        </span>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-
-              <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
-                <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>Zero Space Wastage Ergonomic Architectural Design</span>
-              </div>
+                </div>
+              ) : (
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-2">
+                  <Info className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+                  <span>
+                    Refer to the full floor-plate table inside the plan image above for flat numbers and unit-wise carpet areas.
+                  </span>
+                </div>
+              )}
             </div>
-
-          </div>
-
-        </div>
-
-        {/* Footer Actions */}
-        <div className="p-6 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row gap-3 justify-between items-center">
-          <div className="text-xs text-slate-500">
-            RERA ID: <strong className="text-navy-900">{property.reraId}</strong>
-          </div>
-          <div className="flex gap-3 w-full sm:w-auto">
-            <button
-              onClick={() => {
-                onClose();
-                onBookVisit(property);
-              }}
-              className="w-full sm:w-auto bg-gradient-to-r from-gold-500 to-gold-600 text-navy-950 font-bold px-6 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md"
-            >
-              <Calendar className="w-4 h-4" />
-              <span>Book Site Visit For This Floor Plan</span>
-            </button>
           </div>
         </div>
 
+        {/* Footer */}
+        <div className="p-5 sm:p-6 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row gap-3 justify-between items-center">
+          <div className="text-xs text-slate-600 flex items-center gap-1.5">
+            {property.reraNumber && (
+              <>
+                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                <span>
+                  MahaRERA: <strong className="text-slate-900 font-mono">{property.reraNumber}</strong>
+                </span>
+              </>
+            )}
+          </div>
+          <button
+            onClick={() => {
+              onClose();
+              onBookVisit({
+                projectId: property.id,
+                projectName: property.name,
+                configuration: plan.configuration,
+              });
+            }}
+            className="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-6 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-sm transition-colors"
+          >
+            <Calendar className="w-4 h-4" />
+            <span>Schedule Site Visit for This Plan</span>
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -1,290 +1,341 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, Clock, MapPin, Phone, User, Mail, Car, CheckCircle2, Shield, ArrowRight, Sparkles, MessageCircle } from 'lucide-react';
+import {
+  MapPin,
+  Phone,
+  Mail,
+  MessageCircle,
+  Calendar,
+  ExternalLink,
+  Info,
+  Copy,
+  Check,
+} from 'lucide-react';
+import { consultancyInfo, propertiesData } from '../data/properties';
 
-export default function SiteVisitBooking({ preselectedService, prefilledMessage = '', onSubmitSuccess }) {
-  const [inquiryType, setInquiryType] = useState(preselectedService || 'New 2 BHK Builder Flat');
-  const [needCabPickup, setNeedCabPickup] = useState(true);
-  
-  // Contact info
-  const [fullName, setFullName] = useState('');
+export default function SiteVisitBooking({
+  preselectedProjectId,
+  preselectedConfig,
+  prefilledMessage = '',
+  onActionNotice,
+}) {
+  const [interestedProject, setInterestedProject] = useState(
+    preselectedProjectId || propertiesData[0].id
+  );
+  const [preferredConfig, setPreferredConfig] = useState(
+    preselectedConfig || '2 BHK'
+  );
+  const [visitDate, setVisitDate] = useState('');
+  const [customerName, setCustomerName] = useState('');
   const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [bookingId, setBookingId] = useState('');
+  const [message, setMessage] = useState(prefilledMessage);
+  const [preparedWhatsappUrl, setPreparedWhatsappUrl] = useState('');
+  const [preparedSummary, setPreparedSummary] = useState('');
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (preselectedService) {
-      const matchingInquiry = [
-        ['1 BHK', 'New 1 BHK Builder Flat'],
-        ['2 BHK', 'New 2 BHK Builder Flat'],
-        ['3 BHK', 'New 3 BHK Luxury Flat'],
-        ['Commercial', 'New Commercial Shop'],
-      ].find(([keyword]) => preselectedService.includes(keyword));
-      setInquiryType(matchingInquiry?.[1] || 'General Builder Project Advisory');
-      setMessage([prefilledMessage, `Requested service: ${preselectedService}`].filter(Boolean).join('\n'));
-    } else if (prefilledMessage) {
+    if (preselectedProjectId) {
+      setInterestedProject(preselectedProjectId);
+    }
+    if (preselectedConfig) {
+      setPreferredConfig(preselectedConfig);
+    }
+    if (prefilledMessage) {
       setMessage(prefilledMessage);
     }
-  }, [preselectedService, prefilledMessage]);
+  }, [preselectedProjectId, preselectedConfig, prefilledMessage]);
 
-  const handleSubmit = (e) => {
+  const selectedProjectObj = propertiesData.find((p) => p.id === interestedProject);
+
+  const buildWhatsappPayload = () => {
+    const projectLabel = selectedProjectObj
+      ? selectedProjectObj.name
+      : 'Both Projects / General Enquiry';
+    const lines = [
+      `Hello ${consultancyInfo.primaryContact.name} (RS Housing Realty),`,
+      `My name is ${customerName.trim()}.`,
+      `Phone: ${phone.trim()}`,
+      `Interested Project: ${projectLabel}`,
+      `Preferred Configuration: ${preferredConfig}`,
+      visitDate ? `Preferred Site Visit Date: ${visitDate}` : null,
+      message.trim() ? `Message: ${message.trim()}` : null,
+    ].filter(Boolean);
+
+    return lines.join('\n');
+  };
+
+  const handlePrepareWhatsapp = (e) => {
     e.preventDefault();
-    const generatedId = 'RSH-' + Math.floor(100000 + Math.random() * 900000);
-    setBookingId(generatedId);
-    setIsSubmitted(true);
-    const inquiry = [
-      `Hello RS Housing Reality, I am ${fullName}.`,
-      `Inquiry: ${inquiryType}.`,
-      `Phone: ${phone}.`,
-      email && `Email: ${email}.`,
-      message && `Details: ${message}.`,
-      `Free pickup requested: ${needCabPickup ? 'Yes' : 'No'}.`,
-      `Reference: ${generatedId}.`,
-    ].filter(Boolean).join('\n');
-    window.open(`https://wa.me/917420894346?text=${encodeURIComponent(inquiry)}`, '_blank', 'noopener,noreferrer');
-    if (onSubmitSuccess) {
-      onSubmitSuccess({
-        bookingId: generatedId,
-        inquiryType,
-        fullName,
-        phone
-      });
+    const summaryText = buildWhatsappPayload();
+    const url = `https://wa.me/${consultancyInfo.primaryContact.whatsappNumber}?text=${encodeURIComponent(
+      summaryText
+    )}`;
+    setPreparedSummary(summaryText);
+    setPreparedWhatsappUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
+    if (onActionNotice) {
+      onActionNotice(
+        'WhatsApp message opened with your site-visit details. Send the message in WhatsApp to complete your enquiry.'
+      );
     }
   };
 
-  const resetForm = () => {
-    setIsSubmitted(false);
-    setFullName('');
-    setPhone('');
-    setEmail('');
-    setMessage('');
+  const handleCopySummary = async () => {
+    if (!preparedSummary) return;
+    try {
+      await navigator.clipboard.writeText(preparedSummary);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard API unavailable
+    }
   };
 
   return (
-    <section id="contact" className="py-20 bg-cream-50 relative text-slate-950">
+    <section id="contact" className="py-16 sm:py-20 bg-white border-t border-slate-200/80 text-slate-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left Column: Owners Contact Info & Value Prop */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Left Column: Sales Manager Contact */}
           <div className="lg:col-span-5 space-y-6 text-left">
-            <div className="inline-flex items-center gap-2 text-amber-900 text-xs font-extrabold uppercase tracking-widest bg-amber-100 px-3.5 py-1 rounded-full border border-amber-300">
-              <MapPin className="w-4 h-4 text-amber-700" /> Charholi (Bk) Property Advisory Desk
-            </div>
+            <span className="inline-flex items-center gap-1.5 text-amber-900 text-xs font-extrabold uppercase tracking-widest bg-amber-100 px-3.5 py-1 rounded-full border border-amber-200">
+              <MapPin className="w-3.5 h-3.5 text-amber-700" /> Site Visit &amp; Enquiry Desk
+            </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold font-serif text-slate-950 leading-tight">
-              Get in Touch With <span className="gold-gradient-text">RS Housing Reality</span>
+              Schedule a <span className="gold-gradient-text">Site Visit</span> With RS Housing Realty
             </h2>
-            <p className="text-slate-900 text-sm sm:text-base font-semibold leading-relaxed">
-              Looking to buy a new builder flat or commercial shop in Charholi Budruk? Reach out directly to firm founders Rahul Kashid & Sachin Shinde for builder project comparisons and free site visit escorts.
+            <p className="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
+              Reach out directly to <strong className="text-slate-950">Rahul Kashid</strong> &amp;{' '}
+              <strong className="text-slate-950">Sachin Shinde</strong> to arrange a site visit to Mangalam Momento or the Charholi residential project.
             </p>
 
-            {/* Direct Owners Contact Cards */}
+            {/* Founders & General Desk Contact Card */}
             <div className="space-y-3">
-              <div className="p-4 bg-white rounded-2xl shadow-sm border border-slate-300 flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] uppercase font-extrabold text-slate-900 block">Co-Founder & Senior Consultant</span>
-                  <h4 className="text-base font-extrabold text-slate-950">Rahul Kashid</h4>
-                  <a href="tel:9960139916" className="text-sm font-extrabold text-amber-700 hover:underline flex items-center gap-1 mt-0.5">
-                    <Phone className="w-3.5 h-3.5" /> +91 99601 39916
+              {consultancyInfo.founders.map((founder) => (
+                <div
+                  key={founder.name}
+                  className="p-4 sm:p-5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-3"
+                >
+                  <div>
+                    <span className="text-[10px] uppercase font-extrabold text-slate-500 block">
+                      {founder.role}
+                    </span>
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-950">
+                      {founder.name}
+                    </h3>
+                    <a
+                      href={founder.telHref}
+                      className="text-sm font-extrabold text-amber-700 hover:underline flex items-center gap-1.5 mt-0.5"
+                    >
+                      <Phone className="w-3.5 h-3.5" /> +91 {founder.phone}
+                    </a>
+                  </div>
+                  <a
+                    href={founder.telHref}
+                    className="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap"
+                  >
+                    Call Now
                   </a>
                 </div>
-                <a
-                  href="tel:9960139916"
-                  className="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-lg"
-                >
-                  Call Now
-                </a>
-              </div>
+              ))}
 
-              <div className="p-4 bg-white rounded-2xl shadow-sm border border-slate-300 flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] uppercase font-extrabold text-slate-900 block">Co-Founder & Property Advisor</span>
-                  <h4 className="text-base font-extrabold text-slate-950">Sachin Shinde</h4>
-                  <a href="tel:9764629032" className="text-sm font-extrabold text-amber-700 hover:underline flex items-center gap-1 mt-0.5">
-                    <Phone className="w-3.5 h-3.5" /> +91 97646 29032
+              <div className="p-4 bg-slate-900 text-white rounded-2xl border border-amber-500/30 space-y-3">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <a
+                    href={`mailto:${consultancyInfo.email}`}
+                    className="text-amber-300 hover:underline font-semibold flex items-center gap-1.5 min-w-0 truncate"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
+                    <span className="truncate">{consultancyInfo.email}</span>
                   </a>
                 </div>
-                <a
-                  href="tel:9764629032"
-                  className="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-lg"
-                >
-                  Call Now
-                </a>
+                <div className="pt-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <a
+                    href={consultancyInfo.primaryContact.telHref}
+                    className="text-slate-200 hover:text-amber-400 font-bold"
+                  >
+                    Sales Desk: {consultancyInfo.primaryContact.phone}
+                  </a>
+                  <a
+                    href={`https://wa.me/${consultancyInfo.primaryContact.whatsappNumber}?text=${encodeURIComponent(
+                      'Hello RS Housing Realty, I would like to schedule a site visit.'
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
               </div>
             </div>
 
-            {/* Email & Office Card */}
-            <div className="p-5 bg-slate-950 text-white rounded-2xl border border-amber-500/40 space-y-3 shadow-xl">
-              <div className="flex items-center gap-3">
-                <Mail className="w-5 h-5 text-amber-400" />
-                <div>
-                  <span className="text-[10px] text-slate-300 uppercase font-bold block">Official Firm Email</span>
-                  <a href="mailto:rshousingreality@gmail.com" className="text-sm font-extrabold text-amber-300 hover:underline">
-                    rshousingreality@gmail.com
-                  </a>
-                </div>
-              </div>
-              <div className="pt-2 border-t border-slate-800 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-slate-300" />
-                  <span className="text-xs text-slate-200 font-medium">General Desk: <strong className="text-white font-extrabold">7420894346</strong></span>
-                </div>
-                <a
-                  href="https://wa.me/917420894346?text=Hello%20RS%20Housing%20Reality,%20I%20want%20to%20buy%20a%20new%20builder%20flat%20in%20Charholi."
-                  target="_blank"
-                  rel="noreferrer"
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" /> WhatsApp
-                </a>
-              </div>
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 text-xs text-slate-600 flex items-start gap-2.5">
+              <Info className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+              <span>
+                This website does not store personal enquiries on a backend server. Submitting the form prepares your enquiry and opens WhatsApp directly to message RS Housing Realty (Rahul Kashid &amp; Sachin Shinde).
+              </span>
             </div>
-
           </div>
 
-          {/* Right Column: Contact Inquiry Form */}
+          {/* Right Column: Site Visit Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-fresh border border-slate-300">
-              
-              {!isSubmitted ? (
-                <div>
-                  <div className="mb-6 space-y-1 text-left">
-                    <h3 className="text-xl font-extrabold font-serif text-slate-950">New Builder Flat Inquiry</h3>
-                    <p className="text-xs text-slate-900 font-semibold">Fill out your requirements below and firm founders will contact you with matched builder projects.</p>
+            <div className="bg-slate-50 rounded-3xl p-6 sm:p-10 shadow-fresh border border-slate-200 text-left space-y-5">
+              <div className="space-y-1">
+                <h3 className="text-xl sm:text-2xl font-extrabold font-serif text-slate-950">
+                  Site Visit Request (via WhatsApp)
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 font-medium">
+                  Fill in your preferences below to open a prefilled WhatsApp message to RS Housing Realty ({consultancyInfo.primaryContact.phone}).
+                </p>
+              </div>
+
+              <form onSubmit={handlePrepareWhatsapp} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label htmlFor="visit-name" className="text-xs font-bold uppercase text-slate-900">
+                      Customer Name *
+                    </label>
+                    <input
+                      id="visit-name"
+                      type="text"
+                      required
+                      placeholder="Your full name"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-950 font-semibold focus:outline-none focus:border-amber-600"
+                    />
                   </div>
-
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="space-y-1 text-left">
-                      <label className="text-xs font-extrabold uppercase text-slate-950">Property Configuration Required in Charholi (Bk)</label>
-                      <select
-                        value={inquiryType}
-                        onChange={(e) => setInquiryType(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-400 rounded-xl p-3 text-sm text-slate-950 font-extrabold focus:outline-none focus:border-amber-600"
-                      >
-                        <option value="New 1 BHK Builder Flat">Buy New 1 BHK Builder Flat</option>
-                        <option value="New 2 BHK Builder Flat">Buy New 2 BHK Builder Flat</option>
-                        <option value="New 3 BHK Builder Flat">Buy New 3 BHK Luxury Flat</option>
-                        <option value="New Commercial Shop">Buy New Commercial Shop / Office</option>
-                        <option value="General Builder Project Advisory">General Builder Project Advisory</option>
-                      </select>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-                      <div>
-                        <label className="text-xs font-extrabold uppercase text-slate-950">Your Full Name *</label>
-                        <input
-                          type="text"
-                          required
-                          placeholder="e.g. Sachin Kulkarni"
-                          value={fullName}
-                          onChange={(e) => setFullName(e.target.value)}
-                          className="w-full bg-slate-50 border border-slate-400 rounded-xl p-3 text-sm text-slate-950 font-extrabold focus:outline-none focus:border-amber-600"
-                        />
-                      </div>
-                      <div>
-                        <label className="text-xs font-extrabold uppercase text-slate-950">Mobile Number (+91) *</label>
-                        <input
-                          type="tel"
-                          required
-                          placeholder="9960139916"
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                          className="w-full bg-slate-50 border border-slate-400 rounded-xl p-3 text-sm text-slate-950 font-extrabold focus:outline-none focus:border-amber-600"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="space-y-1 text-left">
-                      <label className="text-xs font-extrabold uppercase text-slate-950">Email Address</label>
-                      <input
-                        type="email"
-                        placeholder="name@domain.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-400 rounded-xl p-3 text-sm text-slate-950 font-semibold focus:outline-none focus:border-amber-600"
-                      />
-                    </div>
-
-                    <div className="space-y-1 text-left">
-                      <label className="text-xs font-extrabold uppercase text-slate-950">Target Budget & Specific Preferences</label>
-                      <textarea
-                        rows={3}
-                        placeholder="Specify target budget (e.g. ₹45 Lakhs), possession timeline, or preferred area in Charholi (Bk)..."
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-400 rounded-xl p-3 text-sm text-slate-950 font-semibold focus:outline-none focus:border-amber-600"
-                      />
-                    </div>
-
-                    {/* Free Chauffeur Option */}
-                    <div className="p-3.5 bg-slate-100 rounded-xl border border-slate-300 flex items-center justify-between text-xs text-slate-950 font-extrabold">
-                      <label className="flex items-center gap-2 cursor-pointer font-extrabold">
-                        <input
-                          type="checkbox"
-                          checked={needCabPickup}
-                          onChange={(e) => setNeedCabPickup(e.target.checked)}
-                          className="w-4 h-4 accent-amber-600 rounded"
-                        />
-                        <span>Request Free Doorstep Chauffeur Pickup for Charholi Site Visits</span>
-                      </label>
-                      <Car className="w-4 h-4 text-amber-600 flex-shrink-0" />
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-extrabold py-3.5 rounded-xl text-xs transition-all shadow-lg flex items-center justify-center gap-2"
-                    >
-                      <CheckCircle2 className="w-4 h-4" />
-                      <span>Submit Inquiry to Rahul Kashid & Sachin Shinde</span>
-                    </button>
-                  </form>
+                  <div className="space-y-1">
+                    <label htmlFor="visit-phone" className="text-xs font-bold uppercase text-slate-900">
+                      Phone Number *
+                    </label>
+                    <input
+                      id="visit-phone"
+                      type="tel"
+                      required
+                      placeholder="10-digit mobile number"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-950 font-semibold focus:outline-none focus:border-amber-600"
+                    />
+                  </div>
                 </div>
-              ) : (
-                /* Success Confirmation State */
-                <div className="text-center py-6 space-y-6">
-                  <div className="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto shadow-inner">
-                    <CheckCircle2 className="w-10 h-10" />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label htmlFor="visit-project" className="text-xs font-bold uppercase text-slate-900">
+                      Interested Project
+                    </label>
+                    <select
+                      id="visit-project"
+                      value={interestedProject}
+                      onChange={(e) => setInterestedProject(e.target.value)}
+                      className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-950 font-semibold focus:outline-none focus:border-amber-600"
+                    >
+                      {propertiesData.map((project) => (
+                        <option key={project.id} value={project.id}>
+                          {project.name}
+                        </option>
+                      ))}
+                      <option value="both">Both Projects / Need Guidance</option>
+                    </select>
                   </div>
-                  <div className="space-y-2">
-                    <span className="text-xs font-mono font-extrabold text-amber-900 bg-amber-100 px-3 py-1 rounded-full border border-amber-300">
-                      INQUIRY CONFIRMED: #{bookingId}
+
+                  <div className="space-y-1">
+                    <label htmlFor="visit-config" className="text-xs font-bold uppercase text-slate-900">
+                      Preferred Configuration
+                    </label>
+                    <select
+                      id="visit-config"
+                      value={preferredConfig}
+                      onChange={(e) => setPreferredConfig(e.target.value)}
+                      className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-950 font-semibold focus:outline-none focus:border-amber-600"
+                    >
+                      <option value="2 BHK">2 BHK</option>
+                      {interestedProject !== 'charholi-residential-project' && (
+                        <option value="2.5 BHK">2.5 BHK</option>
+                      )}
+                      <option value="3 BHK">3 BHK</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label htmlFor="visit-date" className="text-xs font-bold uppercase text-slate-900 flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-amber-600" /> Preferred Visit Date
+                  </label>
+                  <input
+                    id="visit-date"
+                    type="date"
+                    value={visitDate}
+                    onChange={(e) => setVisitDate(e.target.value)}
+                    className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-950 font-semibold focus:outline-none focus:border-amber-600"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label htmlFor="visit-message" className="text-xs font-bold uppercase text-slate-900">
+                    Optional Message
+                  </label>
+                  <textarea
+                    id="visit-message"
+                    rows={3}
+                    placeholder="Questions on carpet area, pricing, floor availability, or preferred visit time..."
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-950 font-medium focus:outline-none focus:border-amber-600"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-xl text-sm transition-colors shadow-sm flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Open Prefilled Enquiry in WhatsApp</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </button>
+              </form>
+
+              {preparedWhatsappUrl && (
+                <div className="p-4 bg-white rounded-2xl border border-emerald-200 space-y-3 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-bold text-emerald-800">
+                      WhatsApp message prepared (please click Send inside WhatsApp to deliver it).
                     </span>
-                    <h3 className="text-2xl font-extrabold font-serif text-slate-950">Inquiry Received Successfully!</h3>
-                  <p className="text-slate-900 text-sm max-w-md mx-auto font-semibold">
-                      Thank you, <strong className="text-slate-950">{fullName}</strong>. Your inquiry has been prepared in WhatsApp for the RS Housing Reality team. Send the WhatsApp message to complete your request.
-                    </p>
+                    <button
+                      type="button"
+                      onClick={handleCopySummary}
+                      className="inline-flex items-center gap-1 font-bold text-slate-700 hover:text-slate-950 bg-slate-100 px-2.5 py-1 rounded-lg"
+                    >
+                      {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copied ? 'Copied' : 'Copy text'}</span>
+                    </button>
                   </div>
-
-                  <div className="bg-cream-50 p-4 rounded-2xl border border-cream-200 max-w-sm mx-auto text-left text-xs space-y-1.5 text-slate-900 font-semibold">
-                    <div className="flex justify-between">
-                      <span className="text-slate-900">Requirement:</span>
-                      <span className="font-extrabold text-slate-950">{inquiryType}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-900">Firm Email:</span>
-                      <span className="font-extrabold text-slate-950">rshousingreality@gmail.com</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-900">Owners Phone:</span>
-                      <span className="font-extrabold text-amber-800">9960139916 / 9764629032</span>
-                    </div>
+                  <pre className="whitespace-pre-wrap font-sans text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    {preparedSummary}
+                  </pre>
+                  <div className="flex flex-wrap gap-3">
+                    <a
+                      href={preparedWhatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-bold text-emerald-700 hover:underline inline-flex items-center gap-1"
+                    >
+                      Re-open WhatsApp <ExternalLink className="w-3 h-3" />
+                    </a>
+                    <a
+                      href={consultancyInfo.primaryContact.telHref}
+                      className="font-bold text-amber-800 hover:underline inline-flex items-center gap-1"
+                    >
+                      Or call {consultancyInfo.primaryContact.phone}
+                    </a>
                   </div>
-
-                  <button
-                    onClick={resetForm}
-                    className="bg-slate-950 text-white font-extrabold px-6 py-2.5 rounded-xl text-xs hover:bg-slate-900 transition-colors"
-                  >
-                    Submit Another Inquiry
-                  </button>
                 </div>
               )}
-
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

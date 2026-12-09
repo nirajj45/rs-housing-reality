@@ -8,6 +8,7 @@ export default {
     extend: {
       colors: {
         slate: {
+          850: '#172033',
           900: '#0F172A',
           950: '#020617',
         },
@@ -15,21 +16,31 @@ export default {
           50: '#FAFDFB',
           100: '#F0FDF4',
           200: '#DCFCE7',
-          500: '#10B981', // Emerald Fresh Accent
+          500: '#10B981',
           600: '#059669',
           900: '#064E3B',
         },
         gold: {
           50: '#FFFDF5',
           100: '#FEF9C3',
+          300: '#FCD34D',
           400: '#F59E0B',
-          500: '#D97706', // Rich Warm Amber Gold
+          500: '#D97706',
           600: '#B45309',
         },
         cream: {
-          50: '#FAFBFD', // Fresh crisp white-slate
+          50: '#FAFBFD',
           100: '#F1F5F9',
           200: '#E2E8F0',
+        },
+        // Mangalam Momento brochure-inspired palette
+        momento: {
+          espresso: '#371D16',
+          mahogany: '#4B281E',
+          champagne: '#F4E4D4',
+          peach: '#EA9A72',
+          copper: '#D47F55',
+          sand: '#F7EFE7',
         }
       },
       fontFamily: {
@@ -44,18 +55,7 @@ export default {
       animation: {
         'float': 'float 6s ease-in-out infinite',
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'shine': 'shine 2s linear infinite',
       },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        shine: {
-          '0%': { backgroundPosition: '200% 0' },
-          '100%': { backgroundPosition: '-200% 0' },
-        }
-      }
     },
   },
   plugins: [],

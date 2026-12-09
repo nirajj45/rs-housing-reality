@@ -2,29 +2,33 @@ import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import PropertiesGrid from './components/PropertiesGrid';
+import ProjectDetailSection from './components/ProjectDetailSection';
+import VirtualTours from './components/VirtualTours';
 import Neighborhoods from './components/Neighborhoods';
 import RoiEmiCalculator from './components/RoiEmiCalculator';
 import TrustCraftsmanship from './components/TrustCraftsmanship';
-import VirtualTours from './components/VirtualTours';
-import Testimonials from './components/Testimonials';
 import SiteVisitBooking from './components/SiteVisitBooking';
 import Footer from './components/Footer';
-import { X, CheckCircle2, Phone, Calendar, ArrowUp, MessageCircle, Mail } from 'lucide-react';
+import BrochureModal from './components/BrochureModal';
+import FloorPlanModal from './components/FloorPlanModal';
+import { X, CheckCircle2, Phone, ArrowUp, MessageCircle } from 'lucide-react';
+import { consultancyInfo, propertiesData } from './data/properties';
 
 export default function App() {
+  const [selectedProjectId, setSelectedProjectId] = useState(propertiesData[0].id);
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
   const [consultationDetails, setConsultationDetails] = useState(null);
-
-  // Global Toast
+  const [brochureProject, setBrochureProject] = useState(null);
+  const [floorPlanState, setFloorPlanState] = useState(null); // { property, plan }
   const [toastMessage, setToastMessage] = useState(null);
 
   const showToast = (msg) => {
     setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 5000);
+    setTimeout(() => setToastMessage(null), 6000);
   };
 
-  const handleOpenConsultation = (service = null) => {
-    setConsultationDetails(service || null);
+  const handleOpenConsultation = (details = null) => {
+    setConsultationDetails(details || null);
     setIsConsultationModalOpen(true);
   };
 
@@ -33,114 +37,177 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream-50 text-navy-900 font-sans selection:bg-gold-500 selection:text-white">
-      
+    <div className="min-h-screen flex flex-col bg-cream-50 text-slate-900 font-sans selection:bg-amber-500 selection:text-white pb-16 md:pb-0">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-navy-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-gold-500/40 flex items-center gap-3 animate-slideUp">
-          <CheckCircle2 className="w-5 h-5 text-gold-400 flex-shrink-0" />
+        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-amber-500/40 flex items-center gap-3 max-w-sm">
+          <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0" />
           <span className="text-xs font-semibold">{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="p-1 hover:text-gold-400">
+          <button
+            onClick={() => setToastMessage(null)}
+            className="p-1 hover:text-amber-400"
+            aria-label="Dismiss notification"
+          >
             <X className="w-4 h-4" />
           </button>
         </div>
       )}
 
       {/* Header */}
-      <Navbar
-        onOpenConsultation={() => handleOpenConsultation(null)}
-      />
+      <Navbar onOpenConsultation={handleOpenConsultation} />
 
-      {/* Main Sections */}
+      {/* Main Content */}
       <main className="flex-grow">
-        {/* 1. Hero Landing Page */}
         <Hero
-          onOpenConsultation={(data) => handleOpenConsultation(data)}
+          onOpenConsultation={handleOpenConsultation}
+          onSelectProject={(id) => setSelectedProjectId(id)}
         />
 
-        {/* 2. Charholi (Bk) Property Services & Advisory (Replaces fake property listings) */}
         <PropertiesGrid
-          onSelectConsultation={(srv) => handleOpenConsultation(srv)}
+          onSelectProject={(id) => setSelectedProjectId(id)}
+          onSelectConsultation={handleOpenConsultation}
+          onOpenBrochure={(project) => setBrochureProject(project)}
         />
 
-        {/* 3. Charholi (Bk) Location Advantage Blueprint */}
-        <Neighborhoods />
+        <ProjectDetailSection
+          selectedProjectId={selectedProjectId}
+          onSelectProject={(id) => setSelectedProjectId(id)}
+          onOpenFloorPlan={(property, plan) => setFloorPlanState({ property, plan })}
+          onOpenBrochure={(project) => setBrochureProject(project)}
+          onOpenConsultation={handleOpenConsultation}
+        />
 
-        {/* 4. Financial EMI & ROI Calculator */}
-        <RoiEmiCalculator />
-
-        {/* 5. Why Choose RS Housing Reality & Meet The Owners (Rahul Kashid & Sachin Shinde) */}
-        <TrustCraftsmanship />
-
-        {/* 6. Virtual Experience & Showroom Walkthroughs */}
         <VirtualTours />
 
-        {/* 7. Charholi Homeowner & Investor Testimonials */}
-        <Testimonials />
+        <Neighborhoods />
 
-        {/* 8. Lead Generation & Direct Contact Section */}
+        <RoiEmiCalculator />
+
+        <TrustCraftsmanship />
+
         <SiteVisitBooking
-          preselectedService={consultationDetails?.serviceTitle || consultationDetails?.category}
-          prefilledMessage={consultationDetails?.budget ? `Target budget: ${consultationDetails.budget}` : ''}
-          onSubmitSuccess={(data) => showToast(`Inquiry received for ${data.fullName}! Confirmation ID: ${data.bookingId}`)}
+          preselectedProjectId={consultationDetails?.projectId}
+          preselectedConfig={consultationDetails?.configuration}
+          prefilledMessage={consultationDetails?.message || ''}
+          onActionNotice={(msg) => showToast(msg)}
         />
       </main>
 
       {/* Footer */}
-      <Footer />
+      <Footer onSelectProject={(id) => setSelectedProjectId(id)} />
 
-      {/* Global Consultation Modal Popup */}
+      {/* Site Visit / Enquiry Modal */}
       {isConsultationModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-md animate-fadeIn">
-          <div className="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 relative max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-200 relative max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setIsConsultationModalOpen(false)}
-              className="absolute top-4 right-4 p-2 rounded-full bg-navy-900 text-white hover:text-gold-400 z-10"
+              className="sticky top-4 float-right mr-4 mt-4 p-2 rounded-full bg-slate-900 text-white hover:text-amber-400 z-10"
+              aria-label="Close site visit modal"
             >
               <X className="w-5 h-5" />
             </button>
-            <div className="p-2">
-              <SiteVisitBooking
-                preselectedService={consultationDetails?.serviceTitle || consultationDetails?.category}
-                prefilledMessage={consultationDetails?.budget ? `Target budget: ${consultationDetails.budget}` : ''}
-                onSubmitSuccess={(data) => {
-                  showToast(`Inquiry received for ${data.fullName}! Confirmation ID: ${data.bookingId}`);
-                  setIsConsultationModalOpen(false);
-                }}
-              />
-            </div>
+            <SiteVisitBooking
+              preselectedProjectId={consultationDetails?.projectId}
+              preselectedConfig={consultationDetails?.configuration}
+              prefilledMessage={consultationDetails?.message || ''}
+              onActionNotice={(msg) => {
+                showToast(msg);
+                setIsConsultationModalOpen(false);
+              }}
+            />
           </div>
         </div>
       )}
 
-      {/* Floating Action Buttons */}
-      <div className="fixed bottom-6 left-6 z-30 flex flex-col gap-3">
+      {/* Brochure Download Modal */}
+      {brochureProject && (
+        <BrochureModal
+          property={brochureProject}
+          onClose={() => setBrochureProject(null)}
+        />
+      )}
+
+      {/* Floor Plan Modal */}
+      {floorPlanState && (
+        <FloorPlanModal
+          property={floorPlanState.property}
+          plan={floorPlanState.plan}
+          onClose={() => setFloorPlanState(null)}
+          onBookVisit={(details) => handleOpenConsultation(details)}
+        />
+      )}
+
+      {/* Mobile Sticky Quick-Action Bar (prevents floating circles overlapping content) */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-amber-500/30 px-2 py-2 grid grid-cols-4 gap-1.5 text-[11px] font-bold text-white shadow-2xl">
         <a
-          href="https://wa.me/917420894346?text=Hello%20RS%20Housing%20Reality,%20I%20want%20property%20consultation%20in%20Charholi%20(Bk)."
+          href={consultancyInfo.founders[0].telHref}
+          className="flex flex-col items-center justify-center py-1 rounded-lg bg-slate-900 text-amber-300"
+        >
+          <Phone className="w-3.5 h-3.5 mb-0.5" />
+          <span>Rahul</span>
+        </a>
+        <a
+          href={consultancyInfo.founders[1].telHref}
+          className="flex flex-col items-center justify-center py-1 rounded-lg bg-slate-900 text-amber-300"
+        >
+          <Phone className="w-3.5 h-3.5 mb-0.5" />
+          <span>Sachin</span>
+        </a>
+        <a
+          href={`https://wa.me/${consultancyInfo.primaryContact.whatsappNumber}?text=${encodeURIComponent(
+            'Hello RS Housing Realty, I would like to enquire about residential properties.'
+          )}`}
           target="_blank"
           rel="noreferrer"
-          className="bg-emerald-600 text-white p-3.5 rounded-full shadow-2xl border border-emerald-400 hover:scale-110 transition-transform flex items-center justify-center"
-          title="WhatsApp RS Housing Reality"
+          className="flex flex-col items-center justify-center py-1 rounded-lg bg-emerald-600 text-white"
+        >
+          <MessageCircle className="w-3.5 h-3.5 mb-0.5" />
+          <span>WhatsApp</span>
+        </a>
+        <button
+          onClick={scrollToTop}
+          className="flex flex-col items-center justify-center py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold"
+          aria-label="Scroll to top"
+        >
+          <ArrowUp className="w-3.5 h-3.5 mb-0.5" />
+          <span>Top</span>
+        </button>
+      </div>
+
+      {/* Desktop Floating Quick Contact Buttons */}
+      <div className="hidden md:flex fixed bottom-5 left-5 z-30 flex-col gap-2.5">
+        <a
+          href={`https://wa.me/${consultancyInfo.primaryContact.whatsappNumber}?text=${encodeURIComponent(
+            'Hello RS Housing Realty, I would like to enquire about residential properties.'
+          )}`}
+          target="_blank"
+          rel="noreferrer"
+          className="bg-emerald-600 text-white p-3 rounded-full shadow-xl border border-emerald-400 hover:scale-105 transition-transform flex items-center justify-center"
+          title="WhatsApp RS Housing Realty"
+          aria-label="WhatsApp RS Housing Realty"
         >
           <MessageCircle className="w-5 h-5" />
         </a>
         <a
-          href="tel:9960139916"
-          className="bg-navy-900 text-gold-400 p-3.5 rounded-full shadow-2xl border border-gold-500/40 hover:scale-110 transition-transform flex items-center justify-center"
-          title="Call Rahul Kashid: 9960139916"
+          href={consultancyInfo.primaryContact.telHref}
+          className="bg-slate-900 text-amber-400 p-3 rounded-full shadow-xl border border-amber-500/40 hover:scale-105 transition-transform flex items-center justify-center"
+          title={`Call ${consultancyInfo.primaryContact.name}: ${consultancyInfo.primaryContact.phone}`}
+          aria-label={`Call ${consultancyInfo.primaryContact.name}`}
         >
           <Phone className="w-5 h-5" />
         </a>
       </div>
 
+      {/* Desktop Scroll to Top */}
       <button
         onClick={scrollToTop}
-        className="fixed bottom-6 right-6 z-30 bg-gold-500 text-navy-950 p-3 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center justify-center font-bold"
+        className="hidden md:flex fixed bottom-5 right-5 z-30 bg-amber-500 hover:bg-amber-600 text-slate-950 p-3 rounded-full shadow-xl hover:scale-105 transition-transform items-center justify-center font-bold"
         title="Scroll to top"
+        aria-label="Scroll to top"
       >
         <ArrowUp className="w-5 h-5" />
       </button>
-
     </div>
   );
 }

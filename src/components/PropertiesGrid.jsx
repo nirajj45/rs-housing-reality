@@ -1,175 +1,280 @@
 import React from 'react';
-import { Home, Building2, ShieldCheck, Scale, ArrowRight, CheckCircle2, Phone, Sparkles } from 'lucide-react';
+import {
+  MapPin,
+  Building2,
+  CheckCircle2,
+  ArrowRight,
+  Phone,
+  FileText,
+  Info,
+  ShieldCheck,
+  ExternalLink,
+  MessageCircle,
+} from 'lucide-react';
+import { propertiesData } from '../data/properties';
 
-export default function PropertiesGrid({ onSelectConsultation }) {
-  const services = [
-    {
-      id: "new-residential-flats",
-      icon: Home,
-      title: "New Residential Flat Purchases (1, 2 & 3 BHK)",
-      tagline: "Assisting Homebuyers in Finding Direct Builder Flats in Charholi (Bk)",
-      description: "We help home buyers compare, evaluate, and purchase new under-construction or ready-to-move flats directly from reputable builders across Charholi Budruk. Get honest advice on floor plans, builder credibility, and genuine prices.",
-      highlights: [
-        "1 BHK, 2 BHK & 3 BHK Builder Flat Options",
-        "Direct Builder Deals with Zero Brokerage Bias",
-        "Full RERA & Clear Legal Title Due Diligence",
-        "Free Doorstep Pickup for Builder Site Visits"
-      ],
-      badge: "Most Popular",
-      badgeColor: "bg-emerald-100 text-emerald-950 border-emerald-300 font-extrabold"
-    },
-    {
-      id: "new-commercial-shops",
-      icon: Building2,
-      title: "New Commercial Shops & Outlets",
-      tagline: "Direct Builder Commercial Booking in Prime Charholi Corridors",
-      description: "Looking to buy a new commercial shop or office space directly from developers in Charholi? We connect you with prime road-facing new commercial developments for business or rental investment.",
-      highlights: [
-        "Main Road & DP Road Facing Commercial Units",
-        "Direct Developer Pricing & Payment Plans",
-        "High Rental Return Opportunities (5% - 7% Yield)",
-        "Complete Agreement & Allotment Documentation Support"
-      ],
-      badge: "Commercial Desk",
-      badgeColor: "bg-amber-100 text-amber-950 border-amber-300 font-extrabold"
-    },
-    {
-      id: "builder-comparison",
-      icon: Scale,
-      title: "Side-by-Side Builder Project Comparison",
-      tagline: "Unbiased Technical & Financial Project Analysis",
-      description: "Confused between multiple builder projects in Charholi Budruk? We provide a transparent side-by-side comparison of construction quality, carpet area efficiency, possession dates, and price per sq.ft.",
-      highlights: [
-        "Comparative Price & Carpet Area Analysis",
-        "Construction Quality (MIVAN vs Conventional) Check",
-        "Possession Timeline & Milestone Tracking",
-        "Builder Past Delivery Track Record Verification"
-      ],
-      badge: "Unbiased Advisory",
-      badgeColor: "bg-blue-100 text-blue-950 border-blue-300 font-extrabold"
-    },
-    {
-      id: "legal-bank-loans",
-      icon: ShieldCheck,
-      title: "RERA Legal Check & Bank Loan Assistance",
-      tagline: "End-to-End Buyer Protection & Financial Support",
-      description: "From checking MahaRERA registration details and title clear documents to securing the lowest home loan interest rates with major banks, we manage all paperwork for your new flat purchase.",
-      highlights: [
-        "100% MahaRERA Registration & Sanction Verification",
-        "Home Loan Sanctioning Support with Top Banks",
-        "Zero Processing Fee Home Loan Offers",
-        "Complete Legal Escort Until Possession Handover"
-      ],
-      badge: "Buyer Security",
-      badgeColor: "bg-indigo-100 text-indigo-950 border-indigo-300 font-extrabold"
+export default function PropertiesGrid({
+  onSelectProject,
+  onSelectConsultation,
+  onOpenBrochure,
+}) {
+  const handleViewDetails = (projectId) => {
+    if (onSelectProject) {
+      onSelectProject(projectId);
     }
-  ];
+    const el = document.getElementById('project-details');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
-    <section id="services" className="py-20 bg-mesh-fresh relative text-slate-950">
+    <section id="projects" className="py-16 sm:py-20 bg-white border-b border-slate-200/80 text-slate-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <span className="inline-flex items-center gap-1.5 text-amber-900 text-xs font-extrabold uppercase tracking-widest bg-amber-100 px-3.5 py-1 rounded-full border border-amber-300">
-            <Sparkles className="w-3.5 h-3.5 text-amber-700" /> Dedicated Local Buyer Assistance
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-14">
+          <span className="inline-flex items-center gap-1.5 text-amber-900 text-xs font-extrabold uppercase tracking-widest bg-amber-100 px-3.5 py-1 rounded-full border border-amber-200">
+            <Building2 className="w-3.5 h-3.5 text-amber-700" /> Builder Portfolio
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-serif text-slate-950">
-            How We Assist You in <span className="gold-gradient-text">Buying New Builder Property</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold font-serif text-slate-950">
+            Featured Residential Projects in <span className="gold-gradient-text">Pune</span>
           </h2>
-          <p className="text-slate-900 text-base font-semibold leading-relaxed">
-            RS Housing Reality works exclusively for buyers looking to purchase new flats or commercial shops directly from builders in Charholi Budruk (Bk), Pune.
+          <p className="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
+            Explore residential projects currently presented by RS Housing Realty. Select any project below to inspect configurations, supplied pricing, connectivity, and documentation.
           </p>
         </div>
 
-        {/* Services 2x2 Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {services.map((service) => {
-            const Icon = service.icon;
+        {/* 2-Project Responsive Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {propertiesData.map((project) => {
+            const isMangalam = project.id === 'mangalam-momento';
+
             return (
-              <div
-                key={service.id}
-                className="bg-white rounded-3xl p-8 shadow-fresh border border-slate-300 hover:border-amber-500 hover:shadow-fresh-hover hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+              <article
+                key={project.id}
+                className={`rounded-3xl overflow-hidden border shadow-fresh flex flex-col justify-between transition-all duration-300 hover:shadow-fresh-hover ${
+                  isMangalam
+                    ? 'bg-momento-sand/40 border-momento-copper/30'
+                    : 'bg-slate-50/70 border-slate-200'
+                }`}
               >
-                <div className="space-y-5 text-left">
-                  <div className="flex justify-between items-start">
-                    <div className="w-14 h-14 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center border border-amber-300 shadow-xs group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
-                      <Icon className="w-7 h-7" />
-                    </div>
-                    <span className={`text-[10px] uppercase tracking-wider px-3 py-1 rounded-full border ${service.badgeColor}`}>
-                      {service.badge}
-                    </span>
-                  </div>
-
-                  <div className="space-y-2">
-                    <h3 className="text-2xl font-extrabold font-serif text-slate-950 group-hover:text-amber-800 transition-colors">
-                      {service.title}
-                    </h3>
-                    <p className="text-amber-800 text-xs font-extrabold">
-                      "{service.tagline}"
-                    </p>
-                    <p className="text-slate-900 text-xs sm:text-sm leading-relaxed font-semibold">
-                      {service.description}
-                    </p>
-                  </div>
-
-                  {/* Highlights */}
-                  <div className="space-y-2 pt-2 border-t border-slate-200">
-                    {service.highlights.map((hl, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-xs text-slate-950 font-bold">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 mt-0.5 flex-shrink-0" />
-                        <span>{hl}</span>
+                <div>
+                  {/* Card Visual Header */}
+                  {project.images.hero ? (
+                    <div className="relative aspect-[16/10] bg-momento-espresso overflow-hidden">
+                      <img
+                        src={project.images.hero}
+                        alt={`${project.name} exterior render`}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+                        <span className="bg-momento-espresso/90 text-momento-champagne text-[11px] font-bold px-3 py-1 rounded-full border border-momento-peach/40">
+                          {project.category}
+                        </span>
                       </div>
-                    ))}
+                      <span className="absolute bottom-3 right-3 bg-slate-950/80 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md">
+                        Artistic Impression (Brochure Render)
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="relative aspect-[16/10] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-6 sm:p-8 flex flex-col justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] font-bold px-3 py-1 rounded-full">
+                          {project.category}
+                        </span>
+                        <span className="bg-white/10 text-slate-200 text-[11px] font-semibold px-3 py-1 rounded-full">
+                          Official Name &amp; Photos Awaited
+                        </span>
+                      </div>
+
+                      <div className="space-y-3 my-auto py-4">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                          <div className="bg-white/5 border border-white/10 rounded-xl p-3">
+                            <span className="text-[10px] uppercase tracking-wider text-slate-400 block">
+                              Project Area
+                            </span>
+                            <span className="text-sm font-bold text-white">2.5 Acres</span>
+                          </div>
+                          <div className="bg-white/5 border border-white/10 rounded-xl p-3">
+                            <span className="text-[10px] uppercase tracking-wider text-slate-400 block">
+                              Scale
+                            </span>
+                            <span className="text-sm font-bold text-white">2 Wings • 21 Floors</span>
+                          </div>
+                          <div className="bg-white/5 border border-white/10 rounded-xl p-3 col-span-2 sm:col-span-1">
+                            <span className="text-[10px] uppercase tracking-wider text-slate-400 block">
+                              Access
+                            </span>
+                            <span className="text-sm font-bold text-amber-300">60m Road-Touch</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <p className="text-[11px] text-slate-300 flex items-center gap-1.5">
+                        <Info className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
+                        <span>
+                          Project photographs and official name are awaiting confirmation; no generic stock photos are used.
+                        </span>
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Card Body */}
+                  <div className="p-6 sm:p-8 space-y-5 text-left">
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-600">
+                          <MapPin className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
+                          {project.shortLocation}
+                        </span>
+                        {project.provisionalName && (
+                          <span className="text-[10px] font-bold uppercase tracking-wider bg-slate-200 text-slate-800 px-2.5 py-0.5 rounded-full">
+                            Provisional Listing Title
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="text-2xl sm:text-3xl font-extrabold font-serif text-slate-950">
+                        {project.name}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm font-semibold text-amber-800">
+                        {project.tagline}
+                      </p>
+
+                      {project.developer && (
+                        <p className="text-xs text-slate-600 font-medium">
+                          Developer: <strong className="text-slate-900">{project.developer}</strong>
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Key Specs Box */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white rounded-2xl p-4 border border-slate-200">
+                      <div>
+                        <span className="text-[10px] uppercase font-bold text-slate-500 block">
+                          Configurations
+                        </span>
+                        <span className="text-sm font-extrabold text-slate-950">
+                          {project.configurationsSummary}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-[10px] uppercase font-bold text-slate-500 block">
+                          Area Range
+                        </span>
+                        <span className="text-xs sm:text-sm font-bold text-slate-900">
+                          {isMangalam ? '748 – 1041 sq. ft.' : '706 & 911 sq. ft.'}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-[10px] uppercase font-bold text-slate-500 block">
+                          Price Reference
+                        </span>
+                        <span className="text-sm font-extrabold text-amber-700">
+                          {project.startingPriceLabel}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="text-[11px] text-slate-600 leading-relaxed">
+                      {project.startingPriceNote}
+                    </p>
+
+                    {/* RERA line if supplied */}
+                    {project.reraNumber && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs">
+                        <span className="flex items-center gap-1.5 font-semibold text-slate-700">
+                          <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                          MahaRERA: <strong className="text-slate-950 font-mono">{project.reraNumber}</strong>
+                        </span>
+                        <a
+                          href={project.reraUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-amber-700 hover:underline font-bold inline-flex items-center gap-1"
+                        >
+                          maharera.maharashtra.gov.in <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
+                    )}
+
+                    {/* Top Highlights */}
+                    <ul className="space-y-2 pt-1">
+                      {project.highlights.slice(0, 5).map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-800 font-medium">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-slate-200">
-                  <button
-                    onClick={() => onSelectConsultation({ serviceTitle: service.title })}
-                    className="w-full bg-slate-950 hover:bg-amber-600 text-white hover:text-slate-950 font-extrabold py-3.5 rounded-xl text-xs transition-colors flex items-center justify-center gap-2 shadow-xs"
-                  >
-                    <span>Inquire for {service.title.split(' ')[0]}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                {/* Card Actions */}
+                <div className="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-slate-200/80 space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button
+                      onClick={() => handleViewDetails(project.id)}
+                      className={`py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
+                        isMangalam
+                          ? 'bg-momento-espresso hover:bg-momento-mahogany text-momento-champagne'
+                          : 'bg-slate-900 hover:bg-slate-800 text-white'
+                      }`}
+                    >
+                      <span>View Project Details</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+
+                    <button
+                      onClick={() =>
+                        onSelectConsultation({
+                          projectId: project.id,
+                          projectName: project.name,
+                        })
+                      }
+                      className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all"
+                    >
+                      <span>Enquire Now</span>
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                    {project.brochurePdf ? (
+                      <button
+                        onClick={() => onOpenBrochure(project)}
+                        className="inline-flex items-center gap-1.5 font-bold text-momento-espresso hover:text-amber-700 transition-colors"
+                      >
+                        <FileText className="w-3.5 h-3.5" />
+                        <span>Download Official Brochure (PDF)</span>
+                      </button>
+                    ) : (
+                      <a
+                        href={project.contact.telHref}
+                        className="inline-flex items-center gap-1.5 font-bold text-slate-800 hover:text-amber-700 transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-amber-600" />
+                        <span>
+                          {project.contact.name} ({project.contact.role}): {project.contact.phone}
+                        </span>
+                      </a>
+                    )}
+
+                    <a
+                      href={project.contact.whatsappHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 font-bold text-emerald-700 hover:text-emerald-800"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
-
-        {/* Direct Contact Callout Banner */}
-        <div className="bg-slate-950 text-white rounded-3xl p-8 sm:p-12 border border-amber-500/40 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div className="space-y-3 max-w-2xl text-center lg:text-left">
-            <span className="text-xs font-mono font-extrabold text-amber-400 uppercase tracking-widest flex items-center gap-1.5 justify-center lg:justify-start">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" /> CHARHOLI (BK) BUILDER BUYER DESK
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold font-serif">
-              Planning to Buy a New Builder Flat in Charholi?
-            </h3>
-            <p className="text-slate-200 text-sm font-medium leading-relaxed">
-              Connect directly with firm founders **Rahul Kashid** and **Sachin Shinde** for unbiased builder comparisons and best project pricing.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-3">
-            <a
-              href="tel:9960139916"
-              className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md transition-transform hover:scale-105"
-            >
-              <Phone className="w-4 h-4" />
-              <span>Call Rahul: 9960139916</span>
-            </a>
-            <a
-              href="tel:9764629032"
-              className="bg-slate-900 hover:bg-slate-800 text-white font-extrabold px-6 py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 border border-slate-700 transition-transform hover:scale-105"
-            >
-              <Phone className="w-4 h-4 text-amber-400" />
-              <span>Call Sachin: 9764629032</span>
-            </a>
-          </div>
-        </div>
-
       </div>
     </section>
   );

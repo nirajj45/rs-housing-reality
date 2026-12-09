@@ -1,139 +1,121 @@
 import React from 'react';
-import { ShieldCheck, UserCheck, Sparkles, Clock, CheckCircle2, Award, Building2, Users, Phone, Mail } from 'lucide-react';
+import { Building2, FileSearch, MapPin, Phone, MessageCircle, ShieldCheck } from 'lucide-react';
+import { consultancyInfo } from '../data/properties';
 
 export default function TrustCraftsmanship() {
   const pillars = [
     {
-      icon: UserCheck,
-      title: "Direct Founder Advisory (Rahul & Sachin)",
-      description: "No middlemen or junior sales agents. You consult directly with Rahul Kashid (9960139916) and Sachin Shinde (9764629032) for honest builder deal evaluation.",
-      badge: "Direct Founders"
+      icon: Building2,
+      title: 'Curated Builder Projects',
+      description:
+        'RS Housing Realty works as a residential real-estate consultancy showcasing builder developments across Pune, helping you evaluate configurations and project layouts clearly.',
     },
     {
-      icon: ShieldCheck,
-      title: "100% Clear Title & RERA Verification",
-      description: "Every residential flat or commercial shop recommended by RS Housing Reality undergoes strict title deed & MahaRERA due diligence.",
-      badge: "Legal Safety"
+      icon: FileSearch,
+      title: 'Transparent Documentation Review',
+      description:
+        'We share supplied brochures, unit plans, cost sheets, and MahaRERA registration numbers upfront so you can verify details directly with the developer and official RERA portal.',
     },
     {
-      icon: Sparkles,
-      title: "Best Price Negotiation & Loan Support",
-      description: "Our strong developer relations ensure you receive exclusive pricing, zero processing fee home loan offers, and transparent paperwork.",
-      badge: "Best Value"
+      icon: MapPin,
+      title: 'Coordinated Site Visits',
+      description:
+        'Schedule guided site visits in Charholi and along the Pune–Nashik Highway (Moshi) directly with Rahul Kashid & Sachin Shinde to inspect locations and sample units.',
     },
-    {
-      icon: Clock,
-      title: "20+ Builder Deals Closed in Year 1",
-      description: "Having successfully assisted over 20+ Pune families in our inaugural year, we are Charholi's fastest-growing local real estate consultancy.",
-      badge: "Proven Track Record"
-    }
   ];
 
   return (
-    <section id="why-us" className="py-20 bg-mesh-fresh relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+    <section id="about-us" className="py-16 sm:py-20 bg-mesh-fresh border-t border-slate-200/80 text-slate-950">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <span className="inline-flex items-center gap-1.5 text-amber-700 text-xs font-extrabold uppercase tracking-widest bg-amber-100/80 px-3.5 py-1 rounded-full border border-amber-200">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600" /> Charholi's Trusted Advisors
+        <div className="text-center max-w-3xl mx-auto space-y-3">
+          <span className="inline-flex items-center gap-1.5 text-amber-800 text-xs font-extrabold uppercase tracking-widest bg-amber-100 px-3.5 py-1 rounded-full border border-amber-200">
+            <ShieldCheck className="w-3.5 h-3.5 text-amber-700" /> About RS Housing Realty
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-slate-900">
-            Why Consult <span className="gold-gradient-text">RS Housing Reality</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold font-serif text-slate-950">
+            Your Residential Property Consultancy in Pune
           </h2>
-          <p className="text-slate-600 text-base leading-relaxed font-normal">
-            We operate exclusively in Charholi Budruk (Bk), Pune. Our localized focus ensures you get accurate builder project pricing, genuine deal terms, and 100% legal protection.
+          <p className="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
+            RS Housing Realty connects homebuyers with residential projects from partner builders in Pune, presenting clear project specifications, supplied cost sheets, and direct site-visit support.
           </p>
         </div>
 
-        {/* Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+        {/* 3 Factual Pillars */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
               <div
                 key={idx}
-                className="bg-white/95 backdrop-blur-xl rounded-3xl p-6 border border-slate-200/90 hover:border-amber-400/60 hover:shadow-fresh-hover hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group shadow-fresh"
+                className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-fresh text-left space-y-4"
               >
-                <div className="space-y-4 text-left">
-                  <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full border border-amber-200">
-                      {pillar.badge}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold font-serif text-slate-900 group-hover:text-amber-700 transition-colors">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-slate-600 text-xs leading-relaxed font-normal">
-                    {pillar.description}
-                  </p>
+                <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700">
+                  <Icon className="w-6 h-6" />
                 </div>
-
-                <div className="pt-4 mt-4 border-t border-slate-100 flex items-center gap-1.5 text-emerald-700 text-xs font-bold">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>RS Housing Benchmark</span>
-                </div>
+                <h3 className="text-xl font-bold font-serif text-slate-950">
+                  {pillar.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {pillar.description}
+                </p>
               </div>
             );
           })}
         </div>
 
-        {/* Leadership Callout Card - Fresh Slate & Gold */}
-        <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 border border-amber-500/30 shadow-2xl">
-          <div className="text-center max-w-2xl mx-auto space-y-3 mb-8">
-            <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest flex items-center gap-1 justify-center">
-              <Award className="w-4 h-4 text-amber-400" /> FIRM LEADERSHIP & ADVISORY DESK
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-bold font-serif text-white">
-              Meet The Founders & Charholi Property Experts
-            </h3>
-            <p className="text-slate-300 text-sm font-normal">
-              Contact our founders directly for honest builder project guidance in Charholi (Bk), Pune.
-            </p>
+        {/* Leadership & Direct Contact Cards */}
+        <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 border border-amber-500/30 shadow-xl space-y-6 text-left">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
+                Consultancy Leadership &amp; Advisory Desk
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-serif font-extrabold text-white">
+                Speak Directly With Rahul Kashid &amp; Sachin Shinde
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Call or message on WhatsApp to confirm current unit availability, clarify configuration details, or schedule a site visit for Mangalam Momento or the Charholi residential project.
+              </p>
+            </div>
+            <a
+              href={`https://wa.me/${consultancyInfo.primaryContact.whatsappNumber}?text=${encodeURIComponent(
+                'Hello RS Housing Realty, I would like to know more about the residential projects showcased on your website.'
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap self-start md:self-center"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>WhatsApp Desk ({consultancyInfo.primaryContact.phone})</span>
+            </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            {/* Rahul Kashid Card */}
-            <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-3 text-center sm:text-left flex flex-col justify-between hover:border-amber-500/50 transition-all">
-              <div>
-                <span className="text-[10px] font-extrabold text-amber-400 uppercase tracking-wider bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20 inline-block mb-2">
-                  Co-Founder & Senior Consultant
-                </span>
-                <h4 className="text-xl font-bold text-white">Rahul Kashid</h4>
-                <p className="text-slate-400 text-xs mt-1 leading-relaxed">Specialist in New Residential & Commercial Builder Purchases in Charholi (Bk).</p>
-              </div>
-              <a
-                href="tel:9960139916"
-                className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-extrabold py-3 rounded-xl text-xs flex items-center justify-center gap-2 transition-all mt-3 shadow-md"
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {consultancyInfo.founders.map((founder) => (
+              <div
+                key={founder.name}
+                className="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
-                <Phone className="w-4 h-4" />
-                <span>Call Rahul Kashid: 9960139916</span>
-              </a>
-            </div>
-
-            {/* Sachin Shinde Card */}
-            <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-3 text-center sm:text-left flex flex-col justify-between hover:border-amber-500/50 transition-all">
-              <div>
-                <span className="text-[10px] font-extrabold text-amber-400 uppercase tracking-wider bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20 inline-block mb-2">
-                  Co-Founder & Property Advisor
-                </span>
-                <h4 className="text-xl font-bold text-white">Sachin Shinde</h4>
-                <p className="text-slate-400 text-xs mt-1 leading-relaxed">Specialist in Builder Project Comparisons, Price Negotiation & RERA Checks.</p>
+                <div className="space-y-1">
+                  <span className="text-[10px] font-extrabold text-amber-400 uppercase tracking-wider block">
+                    {founder.role}
+                  </span>
+                  <h4 className="text-lg font-extrabold text-white">{founder.name}</h4>
+                  <span className="text-xs text-slate-300 font-semibold block">
+                    +91 {founder.phone}
+                  </span>
+                </div>
+                <a
+                  href={founder.telHref}
+                  className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>Call {founder.phone}</span>
+                </a>
               </div>
-              <a
-                href="tel:9764629032"
-                className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-extrabold py-3 rounded-xl text-xs flex items-center justify-center gap-2 transition-all mt-3 shadow-md"
-              >
-                <Phone className="w-4 h-4" />
-                <span>Call Sachin Shinde: 9764629032</span>
-              </a>
-            </div>
+            ))}
           </div>
         </div>
-
       </div>
     </section>
   );
