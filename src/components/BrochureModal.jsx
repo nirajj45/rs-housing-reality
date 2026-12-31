@@ -79,7 +79,7 @@ export default function BrochureModal({ property, onClose }) {
               <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex items-start gap-3 text-xs text-slate-700">
                 <Info className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
                 <span>
-                  An official PDF brochure for <strong>{property.name}</strong> has not been supplied yet. Contact Rahul Kashid or Sachin Shinde directly to request project documentation when released by the builder.
+                  An official PDF brochure for <strong>{property.name}</strong> has not been supplied yet. Contact RS Housing Realty through our office contact numbers to request project documentation when released by the builder.
                 </span>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">

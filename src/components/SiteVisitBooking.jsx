@@ -51,7 +51,7 @@ export default function SiteVisitBooking({
       ? selectedProjectObj.name
       : 'Both Projects / General Enquiry';
     const lines = [
-      `Hello ${consultancyInfo.primaryContact.name} (RS Housing Realty),`,
+      `Hello RS Housing Realty,`,
       `My name is ${customerName.trim()}.`,
       `Phone: ${phone.trim()}`,
       `Interested Project: ${projectLabel}`,
@@ -103,76 +103,83 @@ export default function SiteVisitBooking({
               Schedule a <span className="gold-gradient-text">Site Visit</span> With RS Housing Realty
             </h2>
             <p className="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
-              Reach out directly to <strong className="text-slate-950">Rahul Kashid</strong> &amp;{' '}
-              <strong className="text-slate-950">Sachin Shinde</strong> to arrange a site visit to Mangalam Momento or the Charholi residential project.
+              Reach out directly via our <strong className="text-slate-950">office contact numbers</strong> to arrange a site visit for any listed project or to explore upcoming residential options across Pune.
             </p>
 
-            {/* Founders & General Desk Contact Card */}
+            {/* Office Contact Numbers Card */}
             <div className="space-y-3">
-              {consultancyInfo.founders.map((founder) => (
-                <div
-                  key={founder.name}
-                  className="p-4 sm:p-5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-3"
+              <div className="p-4 sm:p-5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
+                <div>
+                  <span className="text-[10px] uppercase font-extrabold text-slate-500 block">
+                    Office Contact
+                  </span>
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-950">
+                    Office Number
+                  </h3>
+                  <a
+                    href={consultancyInfo.officeTelHref}
+                    className="text-sm font-extrabold text-amber-700 hover:underline flex items-center gap-1.5 mt-0.5"
+                  >
+                    <Phone className="w-3.5 h-3.5" /> +91 {consultancyInfo.officePhone}
+                  </a>
+                </div>
+                <a
+                  href={consultancyInfo.officeTelHref}
+                  className="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap"
                 >
-                  <div>
-                    <span className="text-[10px] uppercase font-extrabold text-slate-500 block">
-                      {founder.role}
-                    </span>
-                    <h3 className="text-base sm:text-lg font-extrabold text-slate-950">
-                      {founder.name}
-                    </h3>
-                    <a
-                      href={founder.telHref}
-                      className="text-sm font-extrabold text-amber-700 hover:underline flex items-center gap-1.5 mt-0.5"
-                    >
-                      <Phone className="w-3.5 h-3.5" /> +91 {founder.phone}
-                    </a>
-                  </div>
-                  <a
-                    href={founder.telHref}
-                    className="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap"
-                  >
-                    Call Now
-                  </a>
-                </div>
-              ))}
+                  Call Now
+                </a>
+              </div>
 
-              <div className="p-4 bg-slate-900 text-white rounded-2xl border border-amber-500/30 space-y-3">
-                <div className="flex items-center justify-between gap-2 text-xs">
+              <div className="p-4 sm:p-5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
+                <div>
+                  <span className="text-[10px] uppercase font-extrabold text-slate-500 block">
+                    Instant Messaging
+                  </span>
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-950">
+                    WhatsApp No.
+                  </h3>
                   <a
-                    href={`mailto:${consultancyInfo.email}`}
-                    className="text-amber-300 hover:underline font-semibold flex items-center gap-1.5 min-w-0 truncate"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
-                    <span className="truncate">{consultancyInfo.email}</span>
-                  </a>
-                </div>
-                <div className="pt-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <a
-                    href={consultancyInfo.primaryContact.telHref}
-                    className="text-slate-200 hover:text-amber-400 font-bold"
-                  >
-                    Sales Desk: {consultancyInfo.primaryContact.phone}
-                  </a>
-                  <a
-                    href={`https://wa.me/${consultancyInfo.primaryContact.whatsappNumber}?text=${encodeURIComponent(
+                    href={`https://wa.me/${consultancyInfo.whatsappNumber}?text=${encodeURIComponent(
                       'Hello RS Housing Realty, I would like to schedule a site visit.'
                     )}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg"
+                    className="text-sm font-extrabold text-emerald-700 hover:underline flex items-center gap-1.5 mt-0.5"
                   >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>WhatsApp</span>
+                    <MessageCircle className="w-3.5 h-3.5" /> +91 {consultancyInfo.whatsappDisplay}
                   </a>
                 </div>
+                <a
+                  href={`https://wa.me/${consultancyInfo.whatsappNumber}?text=${encodeURIComponent(
+                    'Hello RS Housing Realty, I would like to schedule a site visit.'
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap"
+                >
+                  WhatsApp
+                </a>
+              </div>
+
+              <div className="p-4 bg-slate-900 text-white rounded-2xl border border-amber-500/30 space-y-2 text-xs">
+                <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">
+                  Official Email
+                </span>
+                <a
+                  href={`mailto:${consultancyInfo.email}`}
+                  className="text-amber-300 hover:underline font-semibold flex items-center gap-1.5 min-w-0 truncate"
+                >
+                  <Mail className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
+                  <span className="truncate">{consultancyInfo.email}</span>
+                </a>
               </div>
             </div>
 
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 text-xs text-slate-600 flex items-start gap-2.5">
               <Info className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
               <span>
-                This website does not store personal enquiries on a backend server. Submitting the form prepares your enquiry and opens WhatsApp directly to message RS Housing Realty (Rahul Kashid &amp; Sachin Shinde).
+                This website does not store personal enquiries on a backend server. Submitting the form prepares your enquiry and opens WhatsApp directly to message RS Housing Realty ({consultancyInfo.whatsappDisplay}).
               </span>
             </div>
           </div>
@@ -185,7 +192,7 @@ export default function SiteVisitBooking({
                   Site Visit Request (via WhatsApp)
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 font-medium">
-                  Fill in your preferences below to open a prefilled WhatsApp message to RS Housing Realty ({consultancyInfo.primaryContact.phone}).
+                  Fill in your preferences below to open a prefilled WhatsApp message to RS Housing Realty ({consultancyInfo.whatsappDisplay}).
                 </p>
               </div>
 
@@ -328,7 +335,7 @@ export default function SiteVisitBooking({
                       href={consultancyInfo.primaryContact.telHref}
                       className="font-bold text-amber-800 hover:underline inline-flex items-center gap-1"
                     >
-                      Or call {consultancyInfo.primaryContact.phone}
+                      Or call Office Number: {consultancyInfo.officePhone}
                     </a>
                   </div>
                 </div>

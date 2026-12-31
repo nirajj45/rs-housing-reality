@@ -25,11 +25,11 @@ export const connectivityLocationsData = [
   {
     id: "moshi-nashik-highway",
     projectRef: "mangalam-momento",
-    title: "Moshi / Pune–Nashik Highway, Pimpri-Chinchwad",
-    subtitle: "Mangalam Momento — Besides Moshi Fire Station",
+    title: "Moshi, Nashik - Pune Highway",
+    subtitle: "Mangalam Momento — Moshi, Nashik - Pune Highway",
     description:
       "Positioned along the Pune–Nashik Highway corridor in Moshi, Pimpri-Chinchwad, offering access to Bhosari MIDC, Talawade IT Park, schools, hospitals, and retail centers.",
-    mapImage: "/images/projects/mangalam-momento/mangalam-momento-location-map.jpg",
+    mapImage: "./images/projects/mangalam-momento/mangalam-momento-location-map.jpg",
     landmarks: [
       { landmark: "Bliss Hospital", distance: "1 km", category: "Healthcare" },
       { landmark: "Reliance Mall", distance: "1 km", category: "Lifestyle" },

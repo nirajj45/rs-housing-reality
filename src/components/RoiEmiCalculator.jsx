@@ -9,9 +9,10 @@ export default function RoiEmiCalculator() {
 
   const presets = [
     { label: 'Charholi 2 BHK (₹58.39L)', price: 5839000 },
-    { label: 'Mangalam 2 BHK Offer (₹66.99L)', price: 6699491 },
-    { label: 'Charholi 3 BHK (₹75.27L)', price: 7527000 },
-    { label: 'Mangalam 3 BHK Offer (₹93.12L)', price: 9312006 },
+    { label: 'New Gateway 2 BHK (₹61L)', price: 6100000 },
+    { label: 'Skyline 2 BHK (₹65L)', price: 6500000 },
+    { label: 'Mangalam 2 BHK (₹66.99L)', price: 6699491 },
+    { label: 'Codename 2 BHK (₹78.45L)', price: 7845000 },
   ];
 
   const computedMetrics = useMemo(() => {

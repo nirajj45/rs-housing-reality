@@ -30,7 +30,7 @@ export default function Navbar({ onOpenConsultation }) {
         <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 bg-amber-500/15 text-amber-300 font-bold px-2.5 py-0.5 rounded-full border border-amber-500/30">
-              <Building2 className="w-3 h-3 text-amber-400" /> Pune Residential Consultancy
+              <Building2 className="w-3 h-3 text-amber-400" /> Real-Estate Service Advisor
             </span>
             <span className="hidden md:inline text-slate-400">
               2, 2.5 &amp; 3 BHK Builder Projects
@@ -45,21 +45,26 @@ export default function Navbar({ onOpenConsultation }) {
               <Mail className="w-3.5 h-3.5 text-amber-400" /> {consultancyInfo.email}
             </a>
             <span className="text-slate-600 hidden sm:inline">|</span>
-            <div className="flex items-center gap-2.5">
-              {consultancyInfo.founders.map((founder, idx) => (
-                <React.Fragment key={founder.name}>
-                  {idx > 0 && <span className="text-slate-600">|</span>}
-                  <a
-                    href={founder.telHref}
-                    className="text-white hover:text-amber-400 font-bold flex items-center gap-1"
-                  >
-                    {idx === 0 && <Phone className="w-3.5 h-3.5 text-amber-400" />}
-                    <span>
-                      {founder.name.split(' ')[0]}: {founder.phone}
-                    </span>
-                  </a>
-                </React.Fragment>
-              ))}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={consultancyInfo.officeTelHref}
+                className="text-white hover:text-amber-400 font-bold flex items-center gap-1"
+              >
+                <Phone className="w-3.5 h-3.5 text-amber-400" />
+                <span>Office: {consultancyInfo.officePhone}</span>
+              </a>
+              <span className="text-slate-600">|</span>
+              <a
+                href={`https://wa.me/${consultancyInfo.whatsappNumber}?text=${encodeURIComponent(
+                  'Hello RS Housing Realty, I would like details on residential projects.'
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-emerald-300 hover:text-emerald-200 font-bold flex items-center gap-1"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+                <span>WhatsApp: {consultancyInfo.whatsappDisplay}</span>
+              </a>
             </div>
           </div>
         </div>
@@ -77,14 +82,14 @@ export default function Navbar({ onOpenConsultation }) {
           {/* Logo */}
           <a href="#" className="flex items-center gap-3 group min-w-0">
             <div className="w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-xl p-1 flex items-center justify-center border border-slate-200 shadow-sm group-hover:border-amber-500 transition-all flex-shrink-0">
-              <img src="/logo.jpg" alt="RS Housing Realty Logo" className="w-full h-full object-contain" />
+              <img src="./logo.jpg" alt="RS Housing Realty Logo" className="w-full h-full object-contain" />
             </div>
             <div className="flex flex-col min-w-0">
               <span className="font-serif font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 group-hover:text-amber-700 transition-colors truncate">
                 RS Housing Realty
               </span>
               <span className="text-[10px] font-bold tracking-widest text-slate-500 uppercase leading-none">
-                Pune Residential Advisory
+                Real-Estate Service Advisor
               </span>
             </div>
           </a>
@@ -139,30 +144,25 @@ export default function Navbar({ onOpenConsultation }) {
               </a>
             ))}
             <div className="pt-3 border-t border-slate-200 space-y-2.5">
-              <div className="grid grid-cols-2 gap-2 text-xs font-bold">
-                {consultancyInfo.founders.map((founder) => (
-                  <a
-                    key={founder.name}
-                    href={founder.telHref}
-                    className="bg-slate-100 text-slate-900 py-2.5 px-2 rounded-xl text-center border border-slate-200 flex items-center justify-center gap-1"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
-                    <span className="truncate">
-                      {founder.name.split(' ')[0]}: {founder.phone}
-                    </span>
-                  </a>
-                ))}
+              <div className="grid grid-cols-1 gap-2 text-xs font-bold">
+                <a
+                  href={consultancyInfo.officeTelHref}
+                  className="bg-slate-100 text-slate-900 py-2.5 px-3 rounded-xl text-center border border-slate-200 flex items-center justify-center gap-1.5"
+                >
+                  <Phone className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
+                  <span>Office Number: {consultancyInfo.officePhone}</span>
+                </a>
+                <a
+                  href={`https://wa.me/${consultancyInfo.whatsappNumber}?text=${encodeURIComponent(
+                    'Hello RS Housing Realty, I would like details on residential projects.'
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full bg-emerald-50 text-emerald-900 py-2.5 px-3 rounded-xl text-xs font-bold text-center border border-emerald-200 flex items-center justify-center gap-1.5"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-emerald-700" /> WhatsApp No.: {consultancyInfo.whatsappDisplay}
+                </a>
               </div>
-              <a
-                href={`https://wa.me/${consultancyInfo.primaryContact.whatsappNumber}?text=${encodeURIComponent(
-                  'Hello RS Housing Realty, I would like details on residential projects.'
-                )}`}
-                target="_blank"
-                rel="noreferrer"
-                className="w-full bg-emerald-50 text-emerald-900 py-2.5 px-3 rounded-xl text-xs font-bold text-center border border-emerald-200 flex items-center justify-center gap-1.5"
-              >
-                <MessageCircle className="w-3.5 h-3.5 text-emerald-700" /> WhatsApp Desk ({consultancyInfo.primaryContact.phone})
-              </a>
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);

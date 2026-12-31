@@ -8,7 +8,7 @@ export default function TrustCraftsmanship() {
       icon: Building2,
       title: 'Curated Builder Projects',
       description:
-        'RS Housing Realty works as a residential real-estate consultancy showcasing builder developments across Pune, helping you evaluate configurations and project layouts clearly.',
+        'RS Housing Realty serves as your Real-Estate Service Advisor, showcasing builder developments across Pune so you can evaluate configurations and project layouts clearly.',
     },
     {
       icon: FileSearch,
@@ -20,7 +20,7 @@ export default function TrustCraftsmanship() {
       icon: MapPin,
       title: 'Coordinated Site Visits',
       description:
-        'Schedule guided site visits in Charholi and along the Pune–Nashik Highway (Moshi) directly with Rahul Kashid & Sachin Shinde to inspect locations and sample units.',
+        'Schedule guided site visits in Charholi and along the Pune–Nashik Highway (Moshi) directly through our office contact numbers to inspect locations and sample units.',
     },
   ];
 
@@ -33,7 +33,7 @@ export default function TrustCraftsmanship() {
             <ShieldCheck className="w-3.5 h-3.5 text-amber-700" /> About RS Housing Realty
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold font-serif text-slate-950">
-            Your Residential Property Consultancy in Pune
+            Your Real-Estate Service Advisor in Pune
           </h2>
           <p className="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
             RS Housing Realty connects homebuyers with residential projects from partner builders in Pune, presenting clear project specifications, supplied cost sheets, and direct site-visit support.
@@ -63,22 +63,22 @@ export default function TrustCraftsmanship() {
           })}
         </div>
 
-        {/* Leadership & Direct Contact Cards */}
+        {/* Office Contact Cards */}
         <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 border border-amber-500/30 shadow-xl space-y-6 text-left">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
-                Consultancy Leadership &amp; Advisory Desk
+                Real-Estate Service Advisor Desk
               </span>
               <h3 className="text-2xl sm:text-3xl font-serif font-extrabold text-white">
-                Speak Directly With Rahul Kashid &amp; Sachin Shinde
+                Reach Our Office Contact Numbers
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Call or message on WhatsApp to confirm current unit availability, clarify configuration details, or schedule a site visit for Mangalam Momento or the Charholi residential project.
+                Call our office number or message us on WhatsApp to confirm current unit availability, clarify project details, or schedule a site visit for any residential project across Pune.
               </p>
             </div>
             <a
-              href={`https://wa.me/${consultancyInfo.primaryContact.whatsappNumber}?text=${encodeURIComponent(
+              href={`https://wa.me/${consultancyInfo.whatsappNumber}?text=${encodeURIComponent(
                 'Hello RS Housing Realty, I would like to know more about the residential projects showcased on your website.'
               )}`}
               target="_blank"
@@ -86,34 +86,52 @@ export default function TrustCraftsmanship() {
               className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap self-start md:self-center"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp Desk ({consultancyInfo.primaryContact.phone})</span>
+              <span>WhatsApp No.: {consultancyInfo.whatsappDisplay}</span>
             </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {consultancyInfo.founders.map((founder) => (
-              <div
-                key={founder.name}
-                className="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-              >
-                <div className="space-y-1">
-                  <span className="text-[10px] font-extrabold text-amber-400 uppercase tracking-wider block">
-                    {founder.role}
-                  </span>
-                  <h4 className="text-lg font-extrabold text-white">{founder.name}</h4>
-                  <span className="text-xs text-slate-300 font-semibold block">
-                    +91 {founder.phone}
-                  </span>
-                </div>
-                <a
-                  href={founder.telHref}
-                  className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
-                >
-                  <Phone className="w-3.5 h-3.5" />
-                  <span>Call {founder.phone}</span>
-                </a>
+            <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <span className="text-[10px] font-extrabold text-amber-400 uppercase tracking-wider block">
+                  RS Housing Realty
+                </span>
+                <h4 className="text-lg font-extrabold text-white">Office Number</h4>
+                <span className="text-xs text-slate-300 font-semibold block">
+                  +91 {consultancyInfo.officePhone}
+                </span>
               </div>
-            ))}
+              <a
+                href={consultancyInfo.officeTelHref}
+                className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+              >
+                <Phone className="w-3.5 h-3.5" />
+                <span>Call {consultancyInfo.officePhone}</span>
+              </a>
+            </div>
+
+            <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <span className="text-[10px] font-extrabold text-emerald-400 uppercase tracking-wider block">
+                  Instant Messaging
+                </span>
+                <h4 className="text-lg font-extrabold text-white">WhatsApp No.</h4>
+                <span className="text-xs text-slate-300 font-semibold block">
+                  +91 {consultancyInfo.whatsappDisplay}
+                </span>
+              </div>
+              <a
+                href={`https://wa.me/${consultancyInfo.whatsappNumber}?text=${encodeURIComponent(
+                  'Hello RS Housing Realty, I would like to know more about the residential projects showcased on your website.'
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>WhatsApp {consultancyInfo.whatsappDisplay}</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

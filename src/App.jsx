@@ -10,16 +10,16 @@ import TrustCraftsmanship from './components/TrustCraftsmanship';
 import SiteVisitBooking from './components/SiteVisitBooking';
 import Footer from './components/Footer';
 import BrochureModal from './components/BrochureModal';
-import FloorPlanModal from './components/FloorPlanModal';
 import { X, CheckCircle2, Phone, ArrowUp, MessageCircle } from 'lucide-react';
 import { consultancyInfo, propertiesData } from './data/properties';
 
 export default function App() {
   const [selectedProjectId, setSelectedProjectId] = useState(propertiesData[0].id);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedConfigFilter, setSelectedConfigFilter] = useState('ALL');
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
   const [consultationDetails, setConsultationDetails] = useState(null);
   const [brochureProject, setBrochureProject] = useState(null);
-  const [floorPlanState, setFloorPlanState] = useState(null); // { property, plan }
   const [toastMessage, setToastMessage] = useState(null);
 
   const showToast = (msg) => {
@@ -59,11 +59,18 @@ export default function App() {
       {/* Main Content */}
       <main className="flex-grow">
         <Hero
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          selectedConfigFilter={selectedConfigFilter}
+          onConfigFilterChange={setSelectedConfigFilter}
           onOpenConsultation={handleOpenConsultation}
-          onSelectProject={(id) => setSelectedProjectId(id)}
         />
 
         <PropertiesGrid
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          selectedConfigFilter={selectedConfigFilter}
+          onConfigFilterChange={setSelectedConfigFilter}
           onSelectProject={(id) => setSelectedProjectId(id)}
           onSelectConsultation={handleOpenConsultation}
           onOpenBrochure={(project) => setBrochureProject(project)}
@@ -72,12 +79,16 @@ export default function App() {
         <ProjectDetailSection
           selectedProjectId={selectedProjectId}
           onSelectProject={(id) => setSelectedProjectId(id)}
-          onOpenFloorPlan={(property, plan) => setFloorPlanState({ property, plan })}
           onOpenBrochure={(project) => setBrochureProject(project)}
           onOpenConsultation={handleOpenConsultation}
         />
 
-        <VirtualTours />
+        <VirtualTours
+          searchQuery={searchQuery}
+          selectedConfigFilter={selectedConfigFilter}
+          selectedProjectId={selectedProjectId}
+          onSelectProject={(id) => setSelectedProjectId(id)}
+        />
 
         <Neighborhoods />
 
@@ -128,34 +139,17 @@ export default function App() {
         />
       )}
 
-      {/* Floor Plan Modal */}
-      {floorPlanState && (
-        <FloorPlanModal
-          property={floorPlanState.property}
-          plan={floorPlanState.plan}
-          onClose={() => setFloorPlanState(null)}
-          onBookVisit={(details) => handleOpenConsultation(details)}
-        />
-      )}
-
       {/* Mobile Sticky Quick-Action Bar (prevents floating circles overlapping content) */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-amber-500/30 px-2 py-2 grid grid-cols-4 gap-1.5 text-[11px] font-bold text-white shadow-2xl">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-amber-500/30 px-2 py-2 grid grid-cols-3 gap-1.5 text-[11px] font-bold text-white shadow-2xl">
         <a
-          href={consultancyInfo.founders[0].telHref}
+          href={consultancyInfo.officeTelHref}
           className="flex flex-col items-center justify-center py-1 rounded-lg bg-slate-900 text-amber-300"
         >
           <Phone className="w-3.5 h-3.5 mb-0.5" />
-          <span>Rahul</span>
+          <span>Office</span>
         </a>
         <a
-          href={consultancyInfo.founders[1].telHref}
-          className="flex flex-col items-center justify-center py-1 rounded-lg bg-slate-900 text-amber-300"
-        >
-          <Phone className="w-3.5 h-3.5 mb-0.5" />
-          <span>Sachin</span>
-        </a>
-        <a
-          href={`https://wa.me/${consultancyInfo.primaryContact.whatsappNumber}?text=${encodeURIComponent(
+          href={`https://wa.me/${consultancyInfo.whatsappNumber}?text=${encodeURIComponent(
             'Hello RS Housing Realty, I would like to enquire about residential properties.'
           )}`}
           target="_blank"
@@ -178,22 +172,22 @@ export default function App() {
       {/* Desktop Floating Quick Contact Buttons */}
       <div className="hidden md:flex fixed bottom-5 left-5 z-30 flex-col gap-2.5">
         <a
-          href={`https://wa.me/${consultancyInfo.primaryContact.whatsappNumber}?text=${encodeURIComponent(
+          href={`https://wa.me/${consultancyInfo.whatsappNumber}?text=${encodeURIComponent(
             'Hello RS Housing Realty, I would like to enquire about residential properties.'
           )}`}
           target="_blank"
           rel="noreferrer"
           className="bg-emerald-600 text-white p-3 rounded-full shadow-xl border border-emerald-400 hover:scale-105 transition-transform flex items-center justify-center"
-          title="WhatsApp RS Housing Realty"
-          aria-label="WhatsApp RS Housing Realty"
+          title={`WhatsApp No.: ${consultancyInfo.whatsappDisplay}`}
+          aria-label={`WhatsApp RS Housing Realty (${consultancyInfo.whatsappDisplay})`}
         >
           <MessageCircle className="w-5 h-5" />
         </a>
         <a
-          href={consultancyInfo.primaryContact.telHref}
+          href={consultancyInfo.officeTelHref}
           className="bg-slate-900 text-amber-400 p-3 rounded-full shadow-xl border border-amber-500/40 hover:scale-105 transition-transform flex items-center justify-center"
-          title={`Call ${consultancyInfo.primaryContact.name}: ${consultancyInfo.primaryContact.phone}`}
-          aria-label={`Call ${consultancyInfo.primaryContact.name}`}
+          title={`Office Number: ${consultancyInfo.officePhone}`}
+          aria-label={`Call RS Housing Realty Office (${consultancyInfo.officePhone})`}
         >
           <Phone className="w-5 h-5" />
         </a>
